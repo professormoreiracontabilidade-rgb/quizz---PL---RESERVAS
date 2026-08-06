@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#081a33">
+<title>Quiz 5 – Patrimônio Líquido: Reservas</title>
+<style>
+:root{--navy:#071a33;--blue:#123f70;--red:#d71920;--gold:#f4b942;--light:#f4f7fb;--ok:#0b8f55;--bad:#c7352b}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#061426,#123f70);font-family:Arial,Segoe UI,sans-serif;color:#172033;min-height:100vh;padding:12px}
+.app{max-width:520px;margin:auto;background:#fff;min-height:calc(100vh - 24px);border-radius:28px;overflow:hidden;box-shadow:0 24px 70px #0007}
+header{background:var(--navy);color:#fff;padding:16px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:12px;line-height:1.15} .bar{height:8px;background:#ffffff33;border-radius:10px;overflow:hidden;flex:1} #prog{height:100%;background:var(--gold);width:0;transition:.3s} #count{font-weight:900;font-size:12px}
+main{min-height:calc(100vh - 164px);background:var(--light);padding:22px;overflow:auto}
+.screen{display:none} .screen.active{display:block;animation:fade .25s} @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.cover{text-align:center;padding-top:45px} .badge{display:inline-block;padding:8px 12px;background:#e7eef8;border-radius:999px;color:var(--blue);font-weight:900;font-size:12px}
+h1{color:var(--navy);font-size:35px;line-height:1.05;margin:18px 0} h1 span{color:var(--red)} h2{color:var(--navy);font-size:23px;line-height:1.3}
+.card{background:#fff;border:1px solid #dfe6ef;border-radius:18px;padding:17px;box-shadow:0 9px 24px #17314f12}
+.option{width:100%;text-align:left;margin:7px 0;padding:14px;border:2px solid #dde5ef;border-radius:14px;background:#fff;font-size:15px;line-height:1.4;cursor:pointer}
+.option.correct{border-color:var(--ok);background:#eaf8f1;color:#075d39;font-weight:800} .option.wrong{border-color:var(--bad);background:#fdeceb;color:#8a1f18;font-weight:800} .option.locked{pointer-events:none}
+.feedback{display:none;margin-top:14px;padding:14px;border-radius:14px;line-height:1.45;font-size:15px} .feedback.show{display:block} .feedback.ok{background:#eaf8f1;border-left:5px solid var(--ok)} .feedback.bad{background:#fdeceb;border-left:5px solid var(--bad)}
+.primary{border:0;border-radius:14px;background:var(--red);color:white;font-weight:900;padding:16px 22px;font-size:15px;box-shadow:0 10px 24px #d7192044;cursor:pointer}
+footer{height:68px;background:#fff;border-top:1px solid #e1e6ed;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+footer button{border:0;border-radius:12px;padding:12px 17px;font-weight:900;cursor:pointer} #prev{background:#e7edf5;color:var(--navy)} #next{background:var(--navy);color:#fff}
+.result{text-align:center} .score{font-size:62px;font-weight:900;color:var(--red);margin:18px 0} .mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0} .mini-grid div{background:#fff;border:1px solid #dfe6ef;border-radius:10px;padding:9px;text-align:center;font-weight:900}
+.small{font-size:14px;color:#536174;line-height:1.5} .prof{font-size:21px;font-weight:900;color:var(--navy);margin:20px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">PROFESSOR<br>MOREIRA</div><div class="bar"><div id="prog"></div></div><div id="count">1/12</div></header>
+<main id="main"></main>
+<footer><button id="prev" onclick="prev()">← VOLTAR</button><button id="next" onclick="next()">AVANÇAR →</button></footer>
+</div>
+<script>
+const questions=[{"num": 41, "q": "Uma perda futura é apenas possível e não pode ser estimada. A constituição de reserva para contingências", "opts": ["a) é obrigatória.", "b) é adequada, pois basta haver risco.", "c) não se justifica com base nos requisitos legais.", "d) deve ser registrada como reserva de capital.", "e) deve reduzir diretamente o capital social."], "ans": "C", "exp": "A reserva para contingências pressupõe perda julgada provável e cujo valor possa ser estimado."}, {"num": 42, "q": "Cessaram as razões que justificaram uma reserva para contingências. A companhia deverá", "opts": ["a) mantê-la indefinidamente.", "b) transferi-la para reserva de capital.", "c) revertê-la no exercício.", "d) distribuí-la imediatamente como salário.", "e) baixá-la contra despesa."], "ans": "C", "exp": "A reserva é revertida quando desaparecem as razões de sua constituição ou quando ocorre a perda prevista."}, {"num": 43, "q": "A retenção de lucros para financiar expansão depende de", "opts": ["a) simples decisão da diretoria.", "b) orçamento de capital previamente aprovado pela assembleia.", "c) autorização dos credores.", "d) redução do capital social.", "e) criação de reserva de capital."], "ans": "B", "exp": "A retenção de lucros prevista no art. 196 exige orçamento de capital previamente aprovado pela assembleia-geral."}, {"num": 44, "q": "Em regra, o orçamento de capital que fundamenta retenção de lucros poderá abranger até", "opts": ["a) 2 exercícios.", "b) 3 exercícios.", "c) 4 exercícios.", "d) 5 exercícios.", "e) 10 exercícios."], "ans": "D", "exp": "A duração normal é de até cinco exercícios, admitindo-se prazo maior para projeto de investimento de duração superior."}, {"num": 45, "q": "A reserva de lucros a realizar poderá ser constituída quando", "opts": ["a) o dividendo obrigatório for menor que o lucro realizado.", "b) o dividendo obrigatório superar a parcela realizada do lucro líquido.", "c) houver prejuízo fiscal.", "d) houver aumento do capital social.", "e) houver emissão de ações."], "ans": "B", "exp": "Sua finalidade é evitar a distribuição de dividendo obrigatório superior à parcela do lucro já realizada financeiramente."}, {"num": 46, "q": "A reserva de lucros a realizar somente poderá ser utilizada para", "opts": ["a) comprar imobilizado.", "b) compensar qualquer prejuízo.", "c) pagar o dividendo obrigatório.", "d) financiar expansão.", "e) resgatar debêntures."], "ans": "C", "exp": "A lei restringe sua utilização ao pagamento do dividendo obrigatório."}, {"num": 47, "q": "Qual reserva é excluída do limite geral do saldo das reservas de lucros em relação ao capital social?", "opts": ["a) Reserva legal.", "b) Reserva estatutária.", "c) Reserva para expansão.", "d) Reserva para contingências.", "e) Reserva orçamentária."], "ans": "D", "exp": "As exceções são: contingências, incentivos fiscais e lucros a realizar."}, {"num": 48, "q": "A constituição de reserva estatutária e a retenção de lucros", "opts": ["a) podem eliminar integralmente o dividendo obrigatório.", "b) não podem ser aprovadas em prejuízo do dividendo obrigatório.", "c) dependem de autorização judicial.", "d) reduzem o capital social.", "e) são sempre obrigatórias."], "ans": "B", "exp": "O art. 198 impede que essas destinações prejudiquem a distribuição do dividendo obrigatório."}, {"num": 49, "q": "O ágio na emissão de ações é classificado como", "opts": ["a) receita operacional.", "b) reserva legal.", "c) reserva de capital.", "d) ajuste de avaliação patrimonial.", "e) reserva de lucros a realizar."], "ans": "C", "exp": "O valor recebido acima do valor nominal das ações decorre de transação de capital com sócios e é registrado em reserva de capital."}, {"num": 50, "q": "A compra de ações próprias pela companhia é registrada como", "opts": ["a) ativo financeiro.", "b) receita de capital.", "c) ação em tesouraria, conta redutora do patrimônio líquido.", "d) reserva legal.", "e) despesa operacional."], "ans": "C", "exp": "Ações em tesouraria são apresentadas como conta redutora do patrimônio líquido."}];
+let page=0, answers={}, screens=[];
+const main=document.getElementById('main');
+
+function render(){
+  main.innerHTML='';
+  const cover=document.createElement('section'); cover.className='screen cover';
+  cover.innerHTML=`<div class="badge">QUIZ 5 • 10 QUESTÕES</div><h1>Patrimônio Líquido<br><span>Reservas</span></h1><div class="card"><p>Questões objetivas com correção automática e comentário explicativo.</p></div><div class="prof">Curso de Contabilidade<br>Professor Moreira</div><button class="primary" onclick="go(1)">COMEÇAR AGORA</button>`;
+  main.appendChild(cover);
+  questions.forEach((q,i)=>{
+    const sec=document.createElement('section'); sec.className='screen';
+    sec.innerHTML=`<div class="badge">QUESTÃO ${i+1} DE 10</div><h2>${q.q}</h2><div class="card options">${q.opts.map(o=>`<button class="option" data-letter="${o.charAt(0).toUpperCase()}" onclick="choose(this,${i})">${o}</button>`).join('')}</div><div class="feedback" id="fb${i}"></div>`;
+    main.appendChild(sec);
+  });
+  const result=document.createElement('section'); result.className='screen result';
+  result.innerHTML=`<div class="badge">RESULTADO FINAL</div><h1>Seu desempenho</h1><div class="score" id="score">0/10</div><div class="mini-grid" id="grid"></div><p class="small">Revise as explicações das questões erradas e refaça o quiz para consolidar o conteúdo.</p><button class="primary" onclick="restart()">REFAZER QUIZ</button>`;
+  main.appendChild(result);
+  screens=[...document.querySelectorAll('.screen')];
+  update();
+}
+function choose(btn,i){
+  if(answers[i]) return;
+  const q=questions[i], chosen=btn.dataset.letter;
+  answers[i]=chosen;
+  const sec=btn.closest('.screen');
+  sec.querySelectorAll('.option').forEach(b=>{
+    b.classList.add('locked');
+    if(b.dataset.letter===q.ans) b.classList.add('correct');
+  });
+  if(chosen!==q.ans) btn.classList.add('wrong');
+  const fb=document.getElementById('fb'+i);
+  fb.className='feedback show '+(chosen===q.ans?'ok':'bad');
+  fb.innerHTML=`<strong>${chosen===q.ans?'✅ Resposta correta!':'❌ Resposta incorreta. Gabarito: '+q.ans}</strong><br>${q.exp}`;
+}
+function updateResult(){
+  const score=questions.reduce((s,q,i)=>s+(answers[i]===q.ans?1:0),0);
+  document.getElementById('score').textContent=score+'/10';
+  document.getElementById('grid').innerHTML=questions.map((q,i)=>`<div>${i+1}<br>${answers[i]===q.ans?'✅':'❌'}</div>`).join('');
+}
+function update(){
+  screens.forEach((s,i)=>s.classList.toggle('active',i===page));
+  document.getElementById('count').textContent=(page+1)+'/'+screens.length;
+  document.getElementById('prog').style.width=((page+1)/screens.length*100)+'%';
+  document.getElementById('prev').style.visibility=page===0?'hidden':'visible';
+  document.getElementById('next').textContent=page===screens.length-1?'INÍCIO ↺':'AVANÇAR →';
+  if(page===screens.length-1) updateResult();
+  main.scrollTop=0;
+}
+function next(){ page=page===screens.length-1?0:page+1; update(); }
+function prev(){ if(page>0) page--; update(); }
+function go(n){page=n;update();}
+function restart(){answers={};page=0;render();}
+render();
+</script>
+</body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#081a33">
+<title>Quiz 1 – Patrimônio Líquido: Reservas</title>
+<style>
+:root{--navy:#071a33;--blue:#123f70;--red:#d71920;--gold:#f4b942;--light:#f4f7fb;--ok:#0b8f55;--bad:#c7352b}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#061426,#123f70);font-family:Arial,Segoe UI,sans-serif;color:#172033;min-height:100vh;padding:12px}
+.app{max-width:520px;margin:auto;background:#fff;min-height:calc(100vh - 24px);border-radius:28px;overflow:hidden;box-shadow:0 24px 70px #0007}
+header{background:var(--navy);color:#fff;padding:16px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:12px;line-height:1.15} .bar{height:8px;background:#ffffff33;border-radius:10px;overflow:hidden;flex:1} #prog{height:100%;background:var(--gold);width:0;transition:.3s} #count{font-weight:900;font-size:12px}
+main{min-height:calc(100vh - 164px);background:var(--light);padding:22px;overflow:auto}
+.screen{display:none} .screen.active{display:block;animation:fade .25s} @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.cover{text-align:center;padding-top:45px} .badge{display:inline-block;padding:8px 12px;background:#e7eef8;border-radius:999px;color:var(--blue);font-weight:900;font-size:12px}
+h1{color:var(--navy);font-size:35px;line-height:1.05;margin:18px 0} h1 span{color:var(--red)} h2{color:var(--navy);font-size:23px;line-height:1.3}
+.card{background:#fff;border:1px solid #dfe6ef;border-radius:18px;padding:17px;box-shadow:0 9px 24px #17314f12}
+.option{width:100%;text-align:left;margin:7px 0;padding:14px;border:2px solid #dde5ef;border-radius:14px;background:#fff;font-size:15px;line-height:1.4;cursor:pointer}
+.option.correct{border-color:var(--ok);background:#eaf8f1;color:#075d39;font-weight:800} .option.wrong{border-color:var(--bad);background:#fdeceb;color:#8a1f18;font-weight:800} .option.locked{pointer-events:none}
+.feedback{display:none;margin-top:14px;padding:14px;border-radius:14px;line-height:1.45;font-size:15px} .feedback.show{display:block} .feedback.ok{background:#eaf8f1;border-left:5px solid var(--ok)} .feedback.bad{background:#fdeceb;border-left:5px solid var(--bad)}
+.primary{border:0;border-radius:14px;background:var(--red);color:white;font-weight:900;padding:16px 22px;font-size:15px;box-shadow:0 10px 24px #d7192044;cursor:pointer}
+footer{height:68px;background:#fff;border-top:1px solid #e1e6ed;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+footer button{border:0;border-radius:12px;padding:12px 17px;font-weight:900;cursor:pointer} #prev{background:#e7edf5;color:var(--navy)} #next{background:var(--navy);color:#fff}
+.result{text-align:center} .score{font-size:62px;font-weight:900;color:var(--red);margin:18px 0} .mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0} .mini-grid div{background:#fff;border:1px solid #dfe6ef;border-radius:10px;padding:9px;text-align:center;font-weight:900}
+.small{font-size:14px;color:#536174;line-height:1.5} .prof{font-size:21px;font-weight:900;color:var(--navy);margin:20px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">PROFESSOR<br>MOREIRA</div><div class="bar"><div id="prog"></div></div><div id="count">1/12</div></header>
+<main id="main"></main>
+<footer><button id="prev" onclick="prev()">← VOLTAR</button><button id="next" onclick="next()">AVANÇAR →</button></footer>
+</div>
+<script>
+const questions=[{"num": 1, "q": "Em uma empresa S/A, a diferença entre o valor dos ativos e o dos passivos representa o Patrimônio Líquido no Balanço Patrimonial. Nesse sentido, o Patrimônio Líquido é subdividido em diversas contas em que:", "opts": ["a) a conta de Ajuste de Avaliação Patrimonial é considerada uma Reserva de Lucros;", "b) a reserva legal tem como finalidade garantir a integridade do capital social e é a única de constituição obrigatória;", "c) a conta “ações em tesouraria” representa as ações da empresa adquiridas por ela mesma e que aumentam o PL;", "d) a reserva de contingências tem como finalidade compensar, em exercício passado, a diminuição do lucro decorrente de perda julgada provável;", "e) a constituição da reserva de lucros a realizar é obrigatória naquele exercício em que o montante do dividendo obrigatório ultrapassar a parcela realizada do lucro líquido."], "ans": "B", "exp": "A reserva legal tem por finalidade assegurar a integridade do capital social e é de constituição obrigatória. Ações em tesouraria reduzem o PL; a reserva para contingências olha para perdas futuras; e a reserva de lucros a realizar é facultativa."}, {"num": 2, "q": "De acordo com a Lei nº 6.404/76 e modificações, o saldo da soma de algumas reservas de lucros não poderá ultrapassar o capital social. Assinale a opção que indica apenas as reservas consideradas para o cálculo.", "opts": ["a) Legal e estatutária.", "b) Legal e para contingências.", "c) Estatutária e de incentivos fiscais.", "d) Para contingências e de incentivos fiscais.", "e) De lucros a realizar e de lucros para expansão."], "ans": "A", "exp": "Entram no limite geral as reservas de lucros, exceto as reservas para contingências, de incentivos fiscais e de lucros a realizar. Logo, legal e estatutária são consideradas."}, {"num": 3, "q": "O estatuto de uma sociedade empresária previa, anualmente, a constituição de uma reserva com o intuito de segregar uma parcela dos lucros, correspondente a prováveis perdas extraordinárias futuras. Ao final de cada exercício, a sociedade deveria constituir reserva", "opts": ["a) legal.", "b) estatutária.", "c) para retenção.", "d) para contingências.", "e) de lucros a realizar."], "ans": "D", "exp": "A descrição corresponde à reserva para contingências, constituída para compensar, em exercício futuro, redução de lucro decorrente de perda provável e estimável."}, {"num": 4, "q": "O saldo das reservas de lucros, exceto as para contingências, de incentivos fiscais e de lucros a realizar, não poderá ultrapassar o capital social. Atingindo esse limite, a aplicação do excesso poderá ser feita", "opts": ["a) na liquidação de passivos ou na compra de ativos.", "b) no aumento do capital social ou na compra de ações em tesouraria.", "c) na constituição de reservas de lucros para expansão ou na compra de ações em tesouraria.", "d) na constituição de reservas de lucros para expansão ou na distribuição de dividendos.", "e) no aumento do capital social ou na distribuição de dividendos."], "ans": "E", "exp": "Atingido o limite, a assembleia deve destinar o excesso à integralização ou aumento do capital social, ou à distribuição de dividendos."}, {"num": 5, "q": "Assinale a opção que indica a contabilização da contrapartida do lançamento da reversão da reserva de lucros a realizar constituída em anos anteriores, quando os lucros nela contidos forem realizados financeiramente.", "opts": ["a) Dividendos a pagar.", "b) Lucros acumulados.", "c) Reserva de lucros.", "d) Ações em Tesouraria.", "e) Reserva de Ágio."], "ans": "B", "exp": "Quando os lucros se realizam financeiramente, a reserva de lucros a realizar é revertida para lucros acumulados, possibilitando a destinação ao dividendo obrigatório."}, {"num": 6, "q": "Assinale a opção que indica a reserva constituída no patrimônio líquido com o objetivo de segregar uma parcela de lucros correspondente a prováveis perdas extraordinárias futuras.", "opts": ["a) Legal.", "b) Estatutárias.", "c) Para contingências.", "d) De lucros a realizar.", "e) De lucros para expansão."], "ans": "C", "exp": "A reserva para contingências segrega parcela do lucro para compensar perdas extraordinárias futuras, prováveis e estimáveis."}, {"num": 7, "q": "No exercício de X0, uma sociedade empresária constituiu reserva para contingências, no valor de R$ 20.000, pois previa uma perda extraordinária futura. Assinale o efeito que pode ocorrer em decorrência dessa constituição.", "opts": ["a) Antecipação de possíveis prejuízos.", "b) Obediência ao regime de competência.", "c) Economia de imposto de renda a pagar.", "d) Reconhecimento de perdas possíveis realizadas.", "e) Uniformização dos dividendos anuais distribuídos."], "ans": "E", "exp": "A reserva para contingências busca uniformizar a distribuição de dividendos ao longo dos exercícios, evitando forte oscilação causada por perdas extraordinárias futuras."}, {"num": 8, "q": "O saldo das reservas de lucros ultrapassou em 15% o valor do capital social, sem reservas para contingências, de lucros a realizar ou de incentivos fiscais. Assinale a afirmativa correta.", "opts": ["a) O Conselho de Administração deliberará sobre o excesso.", "b) O Conselho Fiscal deliberará sobre o excesso.", "c) A Diretoria deliberará sobre o excesso.", "d) O acionista controlador encaminhará proposta ao Conselho de Administração.", "e) A Assembleia Geral deliberará sobre a aplicação do excesso na integralização ou aumento do capital social ou na distribuição de dividendos."], "ans": "E", "exp": "A competência para decidir a aplicação do excesso é da Assembleia Geral, que poderá destiná-lo à integralização ou aumento do capital, ou a dividendos."}, {"num": 9, "q": "Uma entidade pode aumentar o capital social por captação de novos sócios ou por incorporação de valores já reconhecidos no Patrimônio Líquido. O item que pode ter valores alocados para aumento do capital social é:", "opts": ["a) ações em tesouraria;", "b) ajustes acumulados de conversão;", "c) ajustes de avaliação patrimonial;", "d) reservas de lucros;", "e) resultado de operações com acionistas não controladores."], "ans": "D", "exp": "Reservas de lucros podem ser incorporadas ao capital social, aumentando-o sem ingresso de novos recursos externos."}, {"num": 10, "q": "Assinale a opção que indica o objetivo da constituição da reserva de contingências.", "opts": ["a) Equalizar a distribuição de dividendos quando se prevê diminuição no lucro líquido ou prejuízo, decorrentes de fatos extraordinários futuros.", "b) Equalizar dividendos quando se prevê perda em causas judiciais.", "c) Garantir o financiamento da expansão da entidade.", "d) Evitar que a empresa apure prejuízo.", "e) Equalizar dividendos quando há ativos contingentes não reconhecidos."], "ans": "A", "exp": "A finalidade é equalizar a distribuição de dividendos diante de possível redução futura do lucro por fatos extraordinários."}];
+let page=0, answers={}, screens=[];
+const main=document.getElementById('main');
+
+function render(){
+  main.innerHTML='';
+  const cover=document.createElement('section'); cover.className='screen cover';
+  cover.innerHTML=`<div class="badge">QUIZ 1 • 10 QUESTÕES</div><h1>Patrimônio Líquido<br><span>Reservas</span></h1><div class="card"><p>Questões objetivas com correção automática e comentário explicativo.</p></div><div class="prof">Curso de Contabilidade<br>Professor Moreira</div><button class="primary" onclick="go(1)">COMEÇAR AGORA</button>`;
+  main.appendChild(cover);
+  questions.forEach((q,i)=>{
+    const sec=document.createElement('section'); sec.className='screen';
+    sec.innerHTML=`<div class="badge">QUESTÃO ${i+1} DE 10</div><h2>${q.q}</h2><div class="card options">${q.opts.map(o=>`<button class="option" data-letter="${o.charAt(0).toUpperCase()}" onclick="choose(this,${i})">${o}</button>`).join('')}</div><div class="feedback" id="fb${i}"></div>`;
+    main.appendChild(sec);
+  });
+  const result=document.createElement('section'); result.className='screen result';
+  result.innerHTML=`<div class="badge">RESULTADO FINAL</div><h1>Seu desempenho</h1><div class="score" id="score">0/10</div><div class="mini-grid" id="grid"></div><p class="small">Revise as explicações das questões erradas e refaça o quiz para consolidar o conteúdo.</p><button class="primary" onclick="restart()">REFAZER QUIZ</button>`;
+  main.appendChild(result);
+  screens=[...document.querySelectorAll('.screen')];
+  update();
+}
+function choose(btn,i){
+  if(answers[i]) return;
+  const q=questions[i], chosen=btn.dataset.letter;
+  answers[i]=chosen;
+  const sec=btn.closest('.screen');
+  sec.querySelectorAll('.option').forEach(b=>{
+    b.classList.add('locked');
+    if(b.dataset.letter===q.ans) b.classList.add('correct');
+  });
+  if(chosen!==q.ans) btn.classList.add('wrong');
+  const fb=document.getElementById('fb'+i);
+  fb.className='feedback show '+(chosen===q.ans?'ok':'bad');
+  fb.innerHTML=`<strong>${chosen===q.ans?'✅ Resposta correta!':'❌ Resposta incorreta. Gabarito: '+q.ans}</strong><br>${q.exp}`;
+}
+function updateResult(){
+  const score=questions.reduce((s,q,i)=>s+(answers[i]===q.ans?1:0),0);
+  document.getElementById('score').textContent=score+'/10';
+  document.getElementById('grid').innerHTML=questions.map((q,i)=>`<div>${i+1}<br>${answers[i]===q.ans?'✅':'❌'}</div>`).join('');
+}
+function update(){
+  screens.forEach((s,i)=>s.classList.toggle('active',i===page));
+  document.getElementById('count').textContent=(page+1)+'/'+screens.length;
+  document.getElementById('prog').style.width=((page+1)/screens.length*100)+'%';
+  document.getElementById('prev').style.visibility=page===0?'hidden':'visible';
+  document.getElementById('next').textContent=page===screens.length-1?'INÍCIO ↺':'AVANÇAR →';
+  if(page===screens.length-1) updateResult();
+  main.scrollTop=0;
+}
+function next(){ page=page===screens.length-1?0:page+1; update(); }
+function prev(){ if(page>0) page--; update(); }
+function go(n){page=n;update();}
+function restart(){answers={};page=0;render();}
+render();
+</script>
+</body></html>
